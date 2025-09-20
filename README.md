@@ -1,0 +1,1 @@
+# NewsFusion-TechnicalTask
