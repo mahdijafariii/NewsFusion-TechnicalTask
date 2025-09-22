@@ -11,4 +11,10 @@
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.5" />
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\NewsFusion.Application\NewsFusion.Application.csproj" />
+      <ProjectReference Include="..\NewsFusion.CrossCutting\NewsFusion.CrossCutting.csproj" />
+      <ProjectReference Include="..\NewsFusion.Infrastructure\NewsFusion.Infrastructure.csproj" />
+    </ItemGroup>
+
 </Project>

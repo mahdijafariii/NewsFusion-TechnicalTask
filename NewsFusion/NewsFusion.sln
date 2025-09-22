@@ -8,6 +8,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NewsFusion.Application", "N
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NewsFusion.Infrastructure", "NewsFusion.Infrastructure\NewsFusion.Infrastructure.csproj", "{008ABF15-DD9A-45C2-BF97-0EF4A9B58624}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NewsFusion.CrossCutting", "NewsFusion.CrossCutting\NewsFusion.CrossCutting.csproj", "{D882E852-E162-4893-9321-4CE59946335E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -30,5 +32,9 @@ Global
 		{008ABF15-DD9A-45C2-BF97-0EF4A9B58624}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{008ABF15-DD9A-45C2-BF97-0EF4A9B58624}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{008ABF15-DD9A-45C2-BF97-0EF4A9B58624}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D882E852-E162-4893-9321-4CE59946335E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D882E852-E162-4893-9321-4CE59946335E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D882E852-E162-4893-9321-4CE59946335E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D882E852-E162-4893-9321-4CE59946335E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
