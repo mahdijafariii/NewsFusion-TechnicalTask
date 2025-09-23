@@ -7,5 +7,6 @@ namespace NewsFusion.Application.Interfaces;
 
 public interface IImportArticlesService
 {
-    Task ImportArticlesAsync(string csvFilePath);
+    Task ImportArticlesAsync(Stream csvStream);
+
 }
