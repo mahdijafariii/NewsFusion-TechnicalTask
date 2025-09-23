@@ -6,9 +6,9 @@ namespace NewsFusion.Application.Services;
 
 public class CsvReaderService : ICsvReaderService
 {
-    public async Task<List<Dictionary<string, string>>> ReadCsvAsync(string path)
+    public async Task<List<Dictionary<string, string>>> ReadCsvAsync(Stream stream)
     {
-        using var reader = new StreamReader(path);
+        using var reader = new StreamReader(stream);
         using var csv = new CsvReader(reader, CultureInfo.InvariantCulture);
 
         var records = csv.GetRecords<dynamic>().ToList();
