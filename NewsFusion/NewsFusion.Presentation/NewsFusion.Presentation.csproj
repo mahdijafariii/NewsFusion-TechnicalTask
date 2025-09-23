@@ -9,12 +9,51 @@
 
     <ItemGroup>
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.5" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.9">
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+          <PrivateAssets>all</PrivateAssets>
+        </PackageReference>
+        <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.4" />
     </ItemGroup>
 
     <ItemGroup>
       <ProjectReference Include="..\NewsFusion.Application\NewsFusion.Application.csproj" />
       <ProjectReference Include="..\NewsFusion.CrossCutting\NewsFusion.CrossCutting.csproj" />
       <ProjectReference Include="..\NewsFusion.Infrastructure\NewsFusion.Infrastructure.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <EmbeddedResource Update="Resources\OutputMessages.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>ServiceMessages.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\OutputMessages.fa.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>ServiceMessages.fa.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Update="Resources\OutputMessages.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>OutputMessages.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\ServiceMessages.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>ServiceMessages.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\OutputMessages.fa.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>OutputMessages.fa.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\ServiceMessages.fa.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>ServiceMessages.fa.resx</DependentUpon>
+      </Compile>
     </ItemGroup>
 
 </Project>
