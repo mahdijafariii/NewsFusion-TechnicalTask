@@ -17,7 +17,7 @@ public class ArticleRepository : IArticleRepository
     public async Task<(IEnumerable<Article> Articles, int TotalCount)> 
         GetAllOrderedByDateAsync(int pageNumber, int pageSize, CancellationToken cancellationToken = default)
     {
-        var query = _context.Articles
+        var query = _context.Articles.Include(x=>x.Reporter)
             .OrderByDescending(a => a.PublishDate);
 
         var totalCount = await query.CountAsync(cancellationToken);
@@ -34,16 +34,16 @@ public class ArticleRepository : IArticleRepository
     {
         var fromDate = DateTime.UtcNow.AddDays(-days);
 
-        var totalCount = await _context.Articles
-            .Where(a => a.PublishDate >= fromDate)
-            .CountAsync(cancellationToken);
+        var query = _context.Articles.Include(x=>x.Reporter)
+            .Where(a => a.PublishDate >= fromDate);
 
-        var articles = await _context.Articles
-            .Where(a => a.PublishDate >= fromDate)
+        var totalCount = await query.CountAsync(cancellationToken);
+        var articles = await query
             .OrderByDescending(a => a.PublishDate)
             .Skip((pageNumber - 1) * pageSize)
             .Take(pageSize)
             .ToListAsync(cancellationToken);
+
 
         return (articles, totalCount);
     }
@@ -51,7 +51,7 @@ public class ArticleRepository : IArticleRepository
     public async Task<(IEnumerable<Article> Articles, int TotalCount)> GetByCountryAndDateAsync(
         string? country, DateTime? date, int pageNumber, int pageSize, CancellationToken cancellationToken = default)
     {
-        IQueryable<Article> query = _context.Articles;
+        IQueryable<Article> query = _context.Articles.Include(x=>x.Reporter);
 
         if (!string.IsNullOrWhiteSpace(country))
         {
