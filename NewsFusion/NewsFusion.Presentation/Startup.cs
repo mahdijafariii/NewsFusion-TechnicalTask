@@ -1,0 +1,54 @@
+using Microsoft.EntityFrameworkCore;
+using NewsFusion.Application;
+using NewsFusion.Application.Interfaces.Cache;
+using NewsFusion.CrossCutting.Cache;
+using NewsFusion.Infrastructure;
+
+namespace NewsFusion;
+
+public class Startup
+{
+    public Startup(IConfiguration configuration)
+    {
+        Configuration = configuration;
+    }
+
+    public IConfiguration Configuration { get; }
+
+    public void ConfigureServices(IServiceCollection services)
+    {
+        services.AddControllers();
+        services.AddEndpointsApiExplorer();
+        services.AddSwaggerGen();
+        services.AddOpenApi();
+        services.AddDbContext<NewsFusionDbContext>(options =>
+            options.UseSqlite("Data Source=newsfusion.db"));
+        services.AddMemoryCache();
+        services.AddSingleton<ICacheService, MemoryCacheService>();
+        InfrastructureServiceCollectionExtensions.AddInfrastructureServices(services);
+        ApplicationServiceCollectionExtensions.AddApplicationServices(services);
+    }
+
+    public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+    {
+        if (env.IsDevelopment())
+        {
+            app.UseDeveloperExceptionPage();
+            app.UseSwagger();
+            app.UseSwaggerUI(c =>
+            {
+                c.SwaggerEndpoint("/swagger/v1/swagger.json", "NewsFusion API V1");
+            });
+        }
+
+
+        app.UseHttpsRedirection();
+
+        app.UseRouting();
+
+        app.UseEndpoints(endpoints =>
+        {
+            endpoints.MapControllers(); 
+        });
+    }
+}
