@@ -21,7 +21,7 @@ public class GetArticlesByCountryAndDate : IGetArticlesByCountryAndDate
 
     public async Task<PaginatedResult<ArticleDto>> GetArticlesByCountryAndDateAsync(
         string country,
-        DateTime date,
+        DateTime? date,
         int pageNumber,
         int pageSize,
         CancellationToken cancellationToken = default)
