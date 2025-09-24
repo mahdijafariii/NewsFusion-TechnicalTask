@@ -7,6 +7,7 @@ using NewsFusion.Application.Features.Article.Read.GetTopReporters;
 using NewsFusion.Application.Interfaces;
 using NewsFusion.Application.Resources;
 using NewsFusion.Application.Services;
+using NewsFusion.DTOs;
 
 namespace NewsFusion;
 
@@ -34,36 +35,34 @@ public class ArticlesController : ControllerBase
 
     [HttpGet("ordered-by-date")]
     public async Task<ActionResult<PaginatedResult<ArticleDto>>> GetOrderedByDate(
-        [FromQuery] int pageNumber = 1,
-        [FromQuery] int pageSize = 10,
+        [FromQuery] GetArticlesOrderedByDateRequest request,
         CancellationToken cancellationToken = default)
     {
-        var result = await _getArticlesService.GetArticlesOrderedByDateAsync(pageNumber, pageSize, cancellationToken);
+        var result = await _getArticlesService.GetArticlesOrderedByDateAsync(
+            request.PageNumber, request.PageSize, cancellationToken);
+
         return Ok(result);
     }
 
-
     [HttpGet("recent")]
     public async Task<ActionResult<PaginatedResult<ArticleDto>>> GetRecentArticles(
-        [FromQuery] int days = 1,
-        [FromQuery] int pageNumber = 1,
-        [FromQuery] int pageSize = 10,
+        [FromQuery] GetRecentArticlesRequest request,
         CancellationToken cancellationToken = default)
     {
-        var articles = await _getRecentArticles.GetRecentArticlesAsync(days, pageNumber, pageSize, cancellationToken);
+        var articles = await _getRecentArticles.GetRecentArticlesAsync(
+            request.Days, request.PageNumber, request.PageSize, cancellationToken);
+
         return Ok(articles);
     }
 
     [HttpGet("by-country-date")]
     public async Task<ActionResult<PaginatedResult<ArticleDto>>> GetByCountryAndDate(
-        [FromQuery] string country,
-        [FromQuery] DateTime? date,
-        [FromQuery] int pageNumber = 1,
-        [FromQuery] int pageSize = 10,
+        [FromQuery] GetArticlesByCountryAndDateRequest request,
         CancellationToken cancellationToken = default)
     {
         var result = await _getArticlesByCountryAndDate.GetArticlesByCountryAndDateAsync(
-            country, date, pageNumber, pageSize, cancellationToken);
+            request.Country, request.Date, request.PageNumber, request.PageSize, cancellationToken);
+
         return Ok(result);
     }
 

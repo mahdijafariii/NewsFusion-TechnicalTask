@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using NewsFusion.Application.DTOs;
 using NewsFusion.Application.Features.Article.Read.GetTopReporters;
+using NewsFusion.DTOs;
 
 namespace NewsFusion;
 
@@ -18,11 +19,12 @@ public class ReportersController : ControllerBase
 
     [HttpGet("top")]
     public async Task<ActionResult<List<TopReporterDto>>> GetTopReporters(
-        [FromQuery] DateTime? fromDate = null,
-        [FromQuery] int top = 5,
+        [FromQuery] GetTopReportersRequest request,
         CancellationToken cancellationToken = default)
     {
-        var reporters = await _getTopReporters.ExecuteAsync(fromDate, top, cancellationToken);
+        var reporters = await _getTopReporters.ExecuteAsync(
+            request.FromDate, request.Top, cancellationToken);
+
         return Ok(reporters);
     }
 
