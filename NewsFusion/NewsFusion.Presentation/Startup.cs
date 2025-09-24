@@ -25,12 +25,23 @@ public class Startup
             options.UseSqlite("Data Source=newsfusion.db"));
         services.AddMemoryCache();
         services.AddSingleton<ICacheService, MemoryCacheService>();
+        
+
+
         InfrastructureServiceCollectionExtensions.AddInfrastructureServices(services);
         ApplicationServiceCollectionExtensions.AddApplicationServices(services);
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
     {
+        var supportedCultures = new[] { "en-US", "fa" };
+        var localizationOptions = new RequestLocalizationOptions()
+            .SetDefaultCulture("en-US")
+            .AddSupportedCultures(supportedCultures)
+            .AddSupportedUICultures(supportedCultures);
+        
+        
+        app.UseRequestLocalization(localizationOptions);
         if (env.IsDevelopment())
         {
             app.UseDeveloperExceptionPage();
