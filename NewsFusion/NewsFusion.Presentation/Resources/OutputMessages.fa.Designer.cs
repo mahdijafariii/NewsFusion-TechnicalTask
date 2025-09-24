@@ -69,11 +69,47 @@ namespace NewsFusion.Application.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to طول کشور نمی‌تواند بیشتر از ۳۰ کاراکتر باشد..
+        /// </summary>
+        internal static string CountryMaxLength {
+            get {
+                return ResourceManager.GetString("CountryMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to کشور الزامی است..
+        /// </summary>
+        internal static string CountryRequired {
+            get {
+                return ResourceManager.GetString("CountryRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to تاریخ نمی‌تواند در آینده باشد..
+        /// </summary>
+        internal static string DateFuture {
+            get {
+                return ResourceManager.GetString("DateFuture", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to فایل الزامی است..
         /// </summary>
         internal static string FileRequired {
             get {
                 return ResourceManager.GetString("FileRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to اندازه صفحه باید بین ۱ تا ۲۰ باشد..
+        /// </summary>
+        internal static string PageSizeRange {
+            get {
+                return ResourceManager.GetString("PageSizeRange", resourceCulture);
             }
         }
     }

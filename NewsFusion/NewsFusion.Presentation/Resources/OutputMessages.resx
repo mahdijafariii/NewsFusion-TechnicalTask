@@ -24,4 +24,19 @@
     <data name="ArticlesImportedSuccess" xml:space="preserve">
         <value>Articles imported successfully.</value>
     </data>
+    <data name="CountryMaxLength" xml:space="preserve">
+        <value>Country cannot be longer than 30 characters.</value>
+    </data>
+    <data name="CountryRequired" xml:space="preserve">
+        <value>Country is required.</value>
+    </data>
+    <data name="DateFuture" xml:space="preserve">
+        <value>Date cannot be in the future.</value>
+    </data>
+    <data name="TopLimit" xml:space="preserve">
+        <value>Top reporters count must be between 1 and 20.</value>
+    </data>
+    <data name="PageSizeRange" xml:space="preserve">
+        <value>PageSize must be between 1 and 30.</value>
+    </data>
 </root>

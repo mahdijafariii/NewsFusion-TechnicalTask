@@ -24,4 +24,19 @@
     <data name="ArticlesImportedSuccess" xml:space="preserve">
         <value>مقالات با موفقیت وارد شدند.</value>
     </data>
+    <data name="CountryRequired" xml:space="preserve">
+        <value>کشور الزامی است.</value>
+    </data>
+    <data name="CountryMaxLength" xml:space="preserve">
+        <value>طول کشور نمی‌تواند بیشتر از ۳۰ کاراکتر باشد.</value>
+    </data>
+    <data name="DateFuture" xml:space="preserve">
+        <value>تاریخ نمی‌تواند در آینده باشد.</value>
+    </data>
+    <data name="PageSizeRange" xml:space="preserve">
+        <value>اندازه صفحه باید بین ۱ تا ۲۰ باشد.</value>
+    </data>
+    <data name="TopLimit" xml:space="preserve">
+        <value>حداکثر تعداد نفرات ۲۰ است.</value>
+    </data>
 </root>

@@ -69,11 +69,47 @@ namespace NewsFusion.Application.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Country cannot be longer than 30 characters..
+        /// </summary>
+        internal static string CountryMaxLength {
+            get {
+                return ResourceManager.GetString("CountryMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Country is required..
+        /// </summary>
+        internal static string CountryRequired {
+            get {
+                return ResourceManager.GetString("CountryRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Date cannot be in the future..
+        /// </summary>
+        internal static string DateFuture {
+            get {
+                return ResourceManager.GetString("DateFuture", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to File is required..
         /// </summary>
         internal static string FileRequired {
             get {
                 return ResourceManager.GetString("FileRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PageSize must be between 1 and 30..
+        /// </summary>
+        internal static string PageSizeRange {
+            get {
+                return ResourceManager.GetString("PageSizeRange", resourceCulture);
             }
         }
     }
