@@ -7,7 +7,9 @@ using Microsoft.Extensions.Localization;
 using NewsFusion.Application;
 using NewsFusion.Application.Interfaces.Cache;
 using NewsFusion.CrossCutting.Cache;
+using NewsFusion.CrossCutting.Logger;
 using NewsFusion.Infrastructure;
+using Serilog;
 
 namespace NewsFusion;
 
@@ -38,6 +40,10 @@ public class Startup
             {
                 fv.RegisterValidatorsFromAssemblyContaining<GetArticlesOrderedByDateRequestValidator>();
             });
+        
+        services.AddSingleton(Log.Logger);
+        services.AddSingleton(typeof(IAppLogger<>), typeof(SerilogAppLogger<>));
+
 
 
         InfrastructureServiceCollectionExtensions.AddInfrastructureServices(services);
