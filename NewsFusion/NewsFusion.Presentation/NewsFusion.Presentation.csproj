@@ -2,6 +2,7 @@
 
     <PropertyGroup>
         <TargetFramework>net9.0</TargetFramework>
+        <PreserveCompilationContext>true</PreserveCompilationContext>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
         <RootNamespace>NewsFusion</RootNamespace>
@@ -24,37 +25,27 @@
     </ItemGroup>
 
     <ItemGroup>
-      <EmbeddedResource Update="Resources\OutputMessages.resx">
-        <Generator>ResXFileCodeGenerator</Generator>
-        <LastGenOutput>ServiceMessages.Designer.cs</LastGenOutput>
-      </EmbeddedResource>
-      <EmbeddedResource Update="Resources\OutputMessages.fa.resx">
-        <Generator>ResXFileCodeGenerator</Generator>
-        <LastGenOutput>ServiceMessages.fa.Designer.cs</LastGenOutput>
-      </EmbeddedResource>
+        <EmbeddedResource Update="Resources\OutputMessages.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>OutputMessages.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <EmbeddedResource Update="Resources\OutputMessages.fa.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>OutputMessages.fa.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
     </ItemGroup>
 
     <ItemGroup>
-      <Compile Update="Resources\OutputMessages.Designer.cs">
-        <DesignTime>True</DesignTime>
-        <AutoGen>True</AutoGen>
-        <DependentUpon>OutputMessages.resx</DependentUpon>
-      </Compile>
-      <Compile Update="Resources\ServiceMessages.Designer.cs">
-        <DesignTime>True</DesignTime>
-        <AutoGen>True</AutoGen>
-        <DependentUpon>ServiceMessages.resx</DependentUpon>
-      </Compile>
-      <Compile Update="Resources\OutputMessages.fa.Designer.cs">
-        <DesignTime>True</DesignTime>
-        <AutoGen>True</AutoGen>
-        <DependentUpon>OutputMessages.fa.resx</DependentUpon>
-      </Compile>
-      <Compile Update="Resources\ServiceMessages.fa.Designer.cs">
-        <DesignTime>True</DesignTime>
-        <AutoGen>True</AutoGen>
-        <DependentUpon>ServiceMessages.fa.resx</DependentUpon>
-      </Compile>
+        <Compile Update="Resources\OutputMessages.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>OutputMessages.resx</DependentUpon>
+        </Compile>
+        <Compile Update="Resources\OutputMessages.fa.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>OutputMessages.fa.resx</DependentUpon>
+        </Compile>
     </ItemGroup>
-
+    
 </Project>
