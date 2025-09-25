@@ -1,27 +1,26 @@
-
 using FluentValidation;
-using Microsoft.Extensions.Localization;
-using NewsFusion.Application.Resources;
 using NewsFusion.DTOs;
+using NewsFusion.Presentation;
 
 public class GetArticlesByCountryAndDateRequestValidator 
     : AbstractValidator<GetArticlesByCountryAndDateRequest>
 {
-    private readonly IStringLocalizer<OutputMessages> _localizer;
-    
-    public GetArticlesByCountryAndDateRequestValidator(IStringLocalizer<OutputMessages> localizer)
+    public GetArticlesByCountryAndDateRequestValidator()
     {
-        _localizer = localizer;
         RuleFor(x => x.Country)
-            .NotEmpty().WithMessage(_localizer["CountryRequired"].Value)
-            .MaximumLength(30).WithMessage(_localizer["CountryMaxLength"].Value);
+            .NotEmpty().WithMessage(OutputMessages.CountryRequired)
+            .MaximumLength(30).WithMessage(OutputMessages.CountryMaxLength);
 
         RuleFor(x => x.Date)
             .Must(date => date == null || date <= DateTime.UtcNow)
-            .WithMessage(_localizer["CountryMaxLength"].Value);
+            .WithMessage(OutputMessages.DateFuture);
 
         RuleFor(x => x.PageSize)
             .InclusiveBetween(1, 30)
-            .WithMessage(_localizer["PageSizeRange"].Value);
+            .WithMessage(OutputMessages.PageSizeRange);
+        
+        RuleFor(x => x.PageNumber)
+            .GreaterThanOrEqualTo(1)
+            .WithMessage(OutputMessages.PageNumberRange);
     }
 }

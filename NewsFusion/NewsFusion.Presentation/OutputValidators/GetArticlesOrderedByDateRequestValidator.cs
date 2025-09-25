@@ -1,19 +1,18 @@
 using FluentValidation;
-using Microsoft.Extensions.Localization;
-using NewsFusion.Application.Resources;
 using NewsFusion.DTOs;
+using NewsFusion.Presentation;
 
 public class GetArticlesOrderedByDateRequestValidator 
     : AbstractValidator<GetArticlesOrderedByDateRequest>
 {
-    private readonly IStringLocalizer<OutputMessages> _localizer;
-
-    public GetArticlesOrderedByDateRequestValidator(IStringLocalizer<OutputMessages> localizer)
+    public GetArticlesOrderedByDateRequestValidator()
     {
-        _localizer = localizer;
-
         RuleFor(x => x.PageSize)
             .InclusiveBetween(1, 30)
-            .WithMessage(_localizer["PageSizeRange"].Value);
+            .WithMessage(OutputMessages.PageSizeRange);
+        
+        RuleFor(x => x.PageNumber)
+            .GreaterThanOrEqualTo(1)
+            .WithMessage(OutputMessages.PageNumberRange);
     }
 }
