@@ -18,11 +18,13 @@ var app = builder.Build();
 
 startup.Configure(app, app.Environment);
 
-using (var scope = app.Services.CreateScope())
+if (!builder.Environment.IsEnvironment("Testing"))
 {
-    var dbContext = scope.ServiceProvider.GetRequiredService<NewsFusionDbContext>();
-    dbContext.Database.Migrate(); 
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<NewsFusionDbContext>();
+    db.Database.Migrate();
 }
+
 
 app.Run();
 
