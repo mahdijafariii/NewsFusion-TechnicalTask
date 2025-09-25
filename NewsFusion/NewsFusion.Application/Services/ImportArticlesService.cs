@@ -1,9 +1,11 @@
 using NewsFusion.Application.Interfaces;
 using NewsFusion.Application.Interfaces.Cache;
 using NewsFusion.Application.Mappers;
+using NewsFusion.CrossCutting.Logger;
 using NewsFusion.Infrastructure.Repository.ArticleRepository;
 using NewsFusion.Infrastructure.Repository.ReporterRepository;
 using NewsFusion.Infrastructure.Repository.UnitOfWork;
+
 
 namespace NewsFusion.Application.Services;
 
@@ -15,12 +17,14 @@ public class ImportArticlesService : IImportArticlesService
     private readonly IArticleRepository _articleRepo;
     private readonly IUnitOfWork _unitOfWork;
     private readonly ICacheService _cacheService;
+    private readonly IAppLogger<ImportArticlesService> _logger;
+
 
     public ImportArticlesService(
         ICsvReaderService csvReader,
         ICsvToArticleMapper mapper,
         IReporterRepository reporterRepo,
-        IArticleRepository articleRepo, IUnitOfWork unitOfWork, ICacheService cacheService)
+        IArticleRepository articleRepo, IUnitOfWork unitOfWork, ICacheService cacheService, IAppLogger<ImportArticlesService> logger)
     {
         _csvReader = csvReader;
         _mapper = mapper;
@@ -28,6 +32,7 @@ public class ImportArticlesService : IImportArticlesService
         _articleRepo = articleRepo;
         _unitOfWork = unitOfWork;
         _cacheService = cacheService;
+        _logger = logger;
     }
 
     public async Task ImportArticlesAsync(Stream csvStream)
