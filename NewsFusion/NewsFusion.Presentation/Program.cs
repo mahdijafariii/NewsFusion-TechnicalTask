@@ -1,4 +1,6 @@
 using Serilog;
+using NewsFusion.Infrastructure;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 Log.Logger = new LoggerConfiguration()
@@ -15,6 +17,12 @@ startup.ConfigureServices(builder.Services);
 var app = builder.Build();
 
 startup.Configure(app, app.Environment);
+
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<NewsFusionDbContext>();
+    dbContext.Database.Migrate(); 
+}
 
 app.Run();
 
