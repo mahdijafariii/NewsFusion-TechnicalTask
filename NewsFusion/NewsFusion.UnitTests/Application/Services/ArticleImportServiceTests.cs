@@ -2,6 +2,7 @@ using AutoMapper;
 using NewsFusion.Application.Interfaces;
 using NewsFusion.Application.Interfaces.Cache;
 using NewsFusion.Application.Mappers;
+using NewsFusion.CrossCutting.Logger;
 using NewsFusion.Infrastructure.Repository.ArticleRepository;
 using NewsFusion.Infrastructure.Repository.ReporterRepository;
 using NewsFusion.Infrastructure.Repository.UnitOfWork;
@@ -27,17 +28,20 @@ public class ArticleImportServiceTests
     private readonly Mock<IArticleRepository> _articleRepoMock;
     private readonly Mock<IReporterRepository> _reporterRepoMock;
     private readonly Mock<IUnitOfWork> _unitOfWorkMock;
+    private readonly Mock<IAppLogger<ImportArticlesService>> _loggerMock;
 
     private readonly ImportArticlesService _sut;
 
     public ArticleImportServiceTests()
     {
+        _loggerMock = new Mock<IAppLogger<ImportArticlesService>>();
         _cacheMock = new Mock<ICacheService>();
         _csvReaderMock = new Mock<ICsvReaderService>();
         _mapperMock = new Mock<ICsvToArticleMapper>();
         _articleRepoMock = new Mock<IArticleRepository>();
         _reporterRepoMock = new Mock<IReporterRepository>();
         _unitOfWorkMock = new Mock<IUnitOfWork>();
+        
 
         _sut = new ImportArticlesService(
             _csvReaderMock.Object,
@@ -45,7 +49,8 @@ public class ArticleImportServiceTests
             _reporterRepoMock.Object,
             _articleRepoMock.Object,
             _unitOfWorkMock.Object,
-            _cacheMock.Object
+            _cacheMock.Object,
+            _loggerMock.Object
         );
     }
 
