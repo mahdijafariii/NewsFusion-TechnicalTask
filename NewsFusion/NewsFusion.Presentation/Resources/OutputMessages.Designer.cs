@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace NewsFusion.Application.Resources {
+namespace NewsFusion.Resources {
     using System;
     
     
@@ -21,7 +21,7 @@ namespace NewsFusion.Application.Resources {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    public class OutputMessages {
+    internal class OutputMessages {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
@@ -110,6 +110,15 @@ namespace NewsFusion.Application.Resources {
         internal static string PageSizeRange {
             get {
                 return ResourceManager.GetString("PageSizeRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Top reporters count must be between 1 and 20..
+        /// </summary>
+        internal static string TopLimit {
+            get {
+                return ResourceManager.GetString("TopLimit", resourceCulture);
             }
         }
     }
