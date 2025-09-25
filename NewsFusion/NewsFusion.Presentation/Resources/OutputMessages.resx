@@ -39,4 +39,8 @@
     <data name="PageSizeRange" xml:space="preserve">
         <value>PageSize must be between 1 and 30.</value>
     </data>
+    <data name="PageNumberRange" xml:space="preserve">
+        <value>Page must be greater than 0.
+</value>
+    </data>
 </root>

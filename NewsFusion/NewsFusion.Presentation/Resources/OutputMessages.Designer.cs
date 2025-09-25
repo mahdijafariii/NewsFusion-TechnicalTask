@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace NewsFusion.Resources {
+namespace NewsFusion.Presentation {
     using System;
     
     
@@ -21,7 +21,7 @@ namespace NewsFusion.Resources {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    internal class OutputMessages {
+    public class OutputMessages {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
@@ -101,6 +101,16 @@ namespace NewsFusion.Resources {
         internal static string FileRequired {
             get {
                 return ResourceManager.GetString("FileRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Page must be greater than 0.
+        ///.
+        /// </summary>
+        internal static string PageNumberRange {
+            get {
+                return ResourceManager.GetString("PageNumberRange", resourceCulture);
             }
         }
         

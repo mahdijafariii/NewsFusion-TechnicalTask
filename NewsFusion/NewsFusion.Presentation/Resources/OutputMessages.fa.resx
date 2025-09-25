@@ -39,4 +39,7 @@
     <data name="TopLimit" xml:space="preserve">
         <value>حداکثر تعداد نفرات ۲۰ است.</value>
     </data>
+    <data name="PageNumberRange" xml:space="preserve">
+        <value>صفحه باید بزرگتر از صفر باشد.</value>
+    </data>
 </root>

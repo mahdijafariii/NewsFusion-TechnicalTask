@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace NewsFusion.Application.Resources {
+namespace NewsFusion.Presentation {
     using System;
     
     
@@ -105,11 +105,29 @@ namespace NewsFusion.Application.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to صفحه باید بزرگتر از صفر باشد..
+        /// </summary>
+        internal static string PageNumberRange {
+            get {
+                return ResourceManager.GetString("PageNumberRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to اندازه صفحه باید بین ۱ تا ۲۰ باشد..
         /// </summary>
         internal static string PageSizeRange {
             get {
                 return ResourceManager.GetString("PageSizeRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to حداکثر تعداد نفرات ۲۰ است..
+        /// </summary>
+        internal static string TopLimit {
+            get {
+                return ResourceManager.GetString("TopLimit", resourceCulture);
             }
         }
     }
