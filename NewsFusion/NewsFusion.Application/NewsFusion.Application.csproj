@@ -8,6 +8,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\NewsFusion.Domain\NewsFusion.Domain.csproj" />
+        <ProjectReference Include="..\NewsFusion.CrossCutting\NewsFusion.CrossCutting.csproj" />
     </ItemGroup>
 
     <ItemGroup>

@@ -16,7 +16,14 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\NewsFusion.CrossCutting\NewsFusion.CrossCutting.csproj" />
       <ProjectReference Include="..\NewsFusion.Domain\NewsFusion.Domain.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Reference Include="JetBrains.ReSharper.TestRunner.Merged">
+        <HintPath>..\..\..\..\..\..\Program Files\JetBrains\Rider\r2r\2023.1.3R\FA73FA57630A17B46C981DCEA97C9BB\TestRunner\netcoreapp3.0\JetBrains.ReSharper.TestRunner.Merged.dll</HintPath>
+      </Reference>
     </ItemGroup>
 
 </Project>
