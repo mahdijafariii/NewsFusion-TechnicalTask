@@ -3,11 +3,9 @@ using Microsoft.Extensions.Localization;
 using NewsFusion.Application.DTOs;
 using NewsFusion.Application.Features.Article.Read;
 using NewsFusion.Application.Features.Article.Read.GetRecentArticles;
-using NewsFusion.Application.Features.Article.Read.GetTopReporters;
 using NewsFusion.Application.Interfaces;
-using NewsFusion.Application.Resources;
-using NewsFusion.Application.Services;
 using NewsFusion.DTOs;
+using NewsFusion.Presentation;
 
 namespace NewsFusion;
 
@@ -67,18 +65,17 @@ public class ArticlesController : ControllerBase
     }
 
 
-    [RequestFormLimits(MultipartBodyLengthLimit = 104857600)]
     [HttpPost]
     public async Task<IActionResult> ImportArticles([FromForm] ImportArticlesFormDto articlesForm)
     {
         if (articlesForm.File == null || articlesForm.File.Length == 0)
         {
-            return BadRequest(_localizer["FileRequired"].Value);
+            return BadRequest(OutputMessages.FileRequired);
         }
 
         await using var stream = articlesForm.File.OpenReadStream();
         await _importArticlesService.ImportArticlesAsync(stream);
 
-        return Ok(new { Message = _localizer["ArticlesImportedSuccess"].Value });
+        return Ok(new { Message = OutputMessages.ArticlesImportedSuccess});
     }
 }
