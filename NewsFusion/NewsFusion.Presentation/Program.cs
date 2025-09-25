@@ -8,3 +8,5 @@ var app = builder.Build();
 startup.Configure(app, app.Environment);
 
 app.Run();
+
+public partial class Program { }

@@ -1,4 +1,9 @@
+using System.Globalization;
+using FluentValidation;
+using FluentValidation.AspNetCore;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 using NewsFusion.Application;
 using NewsFusion.Application.Interfaces.Cache;
 using NewsFusion.CrossCutting.Cache;
@@ -27,6 +32,13 @@ public class Startup
         services.AddSingleton<ICacheService, MemoryCacheService>();
         
 
+        services.AddLocalization(options => options.ResourcesPath = "Resources");
+        services.AddControllers()
+            .AddFluentValidation(fv =>
+            {
+                fv.RegisterValidatorsFromAssemblyContaining<GetArticlesOrderedByDateRequestValidator>();
+            });
+
 
         InfrastructureServiceCollectionExtensions.AddInfrastructureServices(services);
         ApplicationServiceCollectionExtensions.AddApplicationServices(services);
@@ -34,22 +46,19 @@ public class Startup
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
     {
-        var supportedCultures = new[] { "en-US", "fa" };
-        var localizationOptions = new RequestLocalizationOptions()
-            .SetDefaultCulture("en-US")
-            .AddSupportedCultures(supportedCultures)
-            .AddSupportedUICultures(supportedCultures);
-        
-        
+        var supportedCultures = new[] { new CultureInfo("en"), new CultureInfo("fa") };
+        var localizationOptions = new RequestLocalizationOptions
+        {
+            DefaultRequestCulture = new RequestCulture("en"),
+            SupportedCultures = supportedCultures,
+            SupportedUICultures = supportedCultures
+        };
         app.UseRequestLocalization(localizationOptions);
         if (env.IsDevelopment())
         {
             app.UseDeveloperExceptionPage();
             app.UseSwagger();
-            app.UseSwaggerUI(c =>
-            {
-                c.SwaggerEndpoint("/swagger/v1/swagger.json", "NewsFusion API V1");
-            });
+            app.UseSwaggerUI(c => { c.SwaggerEndpoint("/swagger/v1/swagger.json", "NewsFusion API V1"); });
         }
 
 
@@ -57,9 +66,6 @@ public class Startup
 
         app.UseRouting();
 
-        app.UseEndpoints(endpoints =>
-        {
-            endpoints.MapControllers(); 
-        });
+        app.UseEndpoints(endpoints => { endpoints.MapControllers(); });
     }
 }
