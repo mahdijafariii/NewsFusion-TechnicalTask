@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 195" width="900" height="195" role="img" aria-label="NewsFusion API">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <style>
+      .mono { font-family: 'JetBrains Mono', Consolas, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+  </defs>
+  <rect width="900" height="195" rx="14" fill="url(#bg)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="900" height="4" rx="2" fill="url(#bar)"/>
+  <text x="40" y="46" class="mono" font-size="12" fill="#a78bfa">CLEAN ARCHITECTURE · .NET WEB API</text>
+  <text x="40" y="92" class="sans" font-size="38" font-weight="800" fill="#f8fafc">NewsFusion API</text>
+  <text x="40" y="124" class="sans" font-size="15.5" fill="#94a3b8">Scalable .NET news management backend with InMemoryCache, EF Core &amp; automated test suites</text>
+  <rect x="40" y="146" width="161" height="26" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="0.9"/>
+    <text x="120.4" y="163" text-anchor="middle" class="mono" font-size="11.5" fill="#e2e8f0">Clean Architecture</text>
+    <rect x="212.79999999999998" y="146" width="130" height="26" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="0.9"/>
+    <text x="278.0" y="163" text-anchor="middle" class="mono" font-size="11.5" fill="#e2e8f0">EF Core SQLite</text>
+    <rect x="355.19999999999993" y="146" width="123" height="26" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="0.9"/>
+    <text x="416.6" y="163" text-anchor="middle" class="mono" font-size="11.5" fill="#e2e8f0">InMemoryCache</text>
+    <rect x="489.99999999999994" y="146" width="237" height="26" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="0.9"/>
+    <text x="608.4" y="163" text-anchor="middle" class="mono" font-size="11.5" fill="#e2e8f0">Unit &amp; Integration Tests</text>
+    
+</svg>

@@ -1,48 +1,64 @@
-# NewsFusion
+<p align="center">
+  <img src="./assets/banner.svg" width="100%" alt="NewsFusion API" />
+</p>
 
-NewsFusion is a clean-architecture-based .NET application designed for efficient news management, with a focus on scalability, maintainability, and testability.
+<div align="center">
 
-## Features
+[![.NET](https://img.shields.io/badge/.NET-Clean_Architecture-512BD4?style=flat&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-Web_API-512BD4?style=flat)](https://learn.microsoft.com/en-us/aspnet/core/)
+[![SQLite](https://img.shields.io/badge/Database-SQLite_(EF_Core)-003B57?style=flat&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![Tests](https://img.shields.io/badge/Tests-Unit_%26_Integration-success?style=flat)](#testing)
 
-- Clean Architecture with clear separation of concerns  
-- Cross-Cutting layer for shared abstractions (e.g., Logging, Memory Cache)  
-- InMemoryCache for handling high-volume requests efficiently  
-- Support for multiple database providers (default: SQLite, extendable to others like Elasticsearch)  
-- Unit and Integration Tests for reliability  
+</div>
 
-## Architecture
+**NewsFusion** is a **.NET Clean Architecture** Web API for news and reporter management, built with strict separation of concerns, in-memory caching, Entity Framework Core (SQLite), and comprehensive unit and integration test suites.
 
-The project follows **Clean Architecture** principles, ensuring that dependencies flow inwards.  
-- **Application Layer**: Contains business logic and service contracts.  
-- **Infrastructure Layer**: Implements persistence (SQLite by default) and external dependencies.  
-- **Cross-Cutting Layer**: Provides shared services such as logging and caching abstractions.  
-- **Presentation Layer**: ASP.NET Core Web API handling requests and responses.  
+---
 
-This structure allows replacing or upgrading the database, caching strategy, or logging mechanism without impacting the core business logic.
+## Key Features
 
-## Database
+- **Clean Architecture:** Strict inward dependency flow across Domain, Application, Infrastructure, CrossCutting, and Presentation layers.
+- **High-Read Caching:** Uses `InMemoryCache` abstractions in the CrossCutting/Infrastructure layers to reduce database hits under heavy read loads, easily extensible to distributed caches (e.g., Redis).
+- **Pluggable Persistence:** Configured with **SQLite** and EF Core migrations out of the box, abstracted behind repository interfaces for straightforward swapping (e.g., PostgreSQL, SQL Server, or Elasticsearch).
+- **Automated Testing:** Includes isolated **Unit Tests** for application/business logic and **Integration Tests** using `CustomWebApplicationFactory` with an in-memory SQLite database.
 
-- **Default**: SQLite (lightweight and file-based, ideal for demo/testing).  
-- **Extensible**: Can be replaced with Elasticsearch or any relational database due to abstraction.  
+---
 
-## Caching
+## Solution Structure
 
-High read-load scenarios are optimized using **InMemoryCache** to reduce database hits and provide faster response times.  
-The system is also ready for extending with more advanced caching solutions (e.g., Redis).
+```text
+NewsFusion/
+├── NewsFusion.sln
+├── NewsFusion.Domain/              # Core entities (Article, Reporter) & repository interfaces
+├── NewsFusion.Application/         # Business logic, DTOs, mappers, services & features
+├── NewsFusion.Infrastructure/      # EF Core DbContext, migrations, repositories, cache & logger impls
+├── NewsFusion.CrossCutting/        # Shared abstractions for caching and logging
+├── NewsFusion.Presentation/        # ASP.NET Core Web API controllers, validators & startup
+├── NewsFusion.UnitTests/           # Unit tests for application services
+└── NewsFusion.IntegrationTests/    # End-to-end API tests via CustomWebApplicationFactory
+```
 
-## Tests
-
-- **Unit Tests**: Cover core application logic.  
-- **Integration Tests**: Validate behavior with in-memory SQLite database.  
-- Test coverage reports are generated to ensure quality and maintainability.
+---
 
 ## Getting Started
 
 ### Prerequisites
-- .NET 7 SDK (or later)
+- [.NET 7 SDK](https://dotnet.microsoft.com/download) (or later)
 
-### Run the Application
+### Build & Run
+
 ```bash
+cd NewsFusion
 dotnet restore
 dotnet build
 dotnet run --project NewsFusion.Presentation
+```
+
+### Testing
+
+Run both unit and integration test suites:
+
+```bash
+cd NewsFusion
+dotnet test
+```
